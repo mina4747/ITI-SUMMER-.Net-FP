@@ -1,0 +1,32 @@
+﻿@model Category
+
+<div class="container my-5">
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold mb-0">Category Details</h2>
+        <div>
+            <a asp-controller="Category" asp-action="Create" class="btn btn-primary me-2">
+                + Add Category
+            </a>
+            <a asp-controller="Category" asp-action="Index" class="btn btn-secondary">
+                view Categories
+            </a>
+        </div>
+    </div>
+
+    <!-- Category card -->
+    <div class="card shadow-sm border-0">
+        <div class="card-body d-flex justify-content-between align-items-center">
+            <div>
+                <h4 class="card-title mb-2">@Model.Name</h4>
+                <p class="card-text text-muted">@Model.Description</p>
+            </div>
+            <div class="btn-group">
+                <a class="btn btn-success" asp-route-id="@Model.CategoryId" asp-controller="Category" asp-action="Details">Details</a>
+                <a class="btn btn-primary" asp-route-id="@Model.CategoryId" asp-controller="Category" asp-action="Edit">Edit</a>
+                <a class="btn btn-danger" asp-route-id="@Model.CategoryId" asp-controller="Category" asp-action="Delete">Delete</a>
+            </div>
+        </div>
+    </div>
+</div>
